@@ -532,7 +532,7 @@ SFT损失非常直观，它就是LLM在监督微调阶段使用的标准损失�
 
 如果说KL损失是让模型“不忘本来”，那么SFT损失就是让模型“时习典范”，可以类比于传统RL中的模仿学习（Imitation Learning）。见[RPO](https://proceedings.neurips.cc/paper_files/paper/2024/file/fa69e968b7319fd42524febd41475fb3-Paper-Conference.pdf)：
 
-![image.png](图片和附件/image.png)
+![image.png](人工智能/RL%20for%20LLM/用于%20LLM%20的%20RL%20实践技术细分/图片和附件/image.png)
 
 ## Relations
 
