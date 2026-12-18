@@ -9,6 +9,11 @@
       "type": "file",
       "ctime": 1786160844119,
       "path": "人工智能/RL for LLM/用于 LLM 的 RL 实践技术细分/用于 LLM 的 RL 实践技术细分.md"
+    },
+    {
+      "type": "file",
+      "ctime": 1795501306147,
+      "path": "人工智能/RL for LLM/verl 源码精读：Rollout 数据与 GAE 优势估计.md"
     }
   ]
 }

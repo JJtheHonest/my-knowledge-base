@@ -107,8 +107,6 @@ $b_{i} = \frac{1}{k-1}\sum_{j\neq i} r_j.$
 “**Clipping（裁剪）**”最初来源于 [PPO](https://kmddxkwxdr.feishu.cn/wiki/OIzhwwzgwiqoeLkfh3wck5Dxnah)**，**它的核心思想是：
 
 > 在每次更新策略时，不允许新策略和旧策略的差异（通常以概率比率 ratio 表示）超过一定范围。
-> 
-> 
 
 在数学上，PPO 定义了一个比率项：$r(\theta_\text{new}) = \frac{\pi_\text{new} (a|s)}{\pi_{\text{old}}(a|s)}$
 

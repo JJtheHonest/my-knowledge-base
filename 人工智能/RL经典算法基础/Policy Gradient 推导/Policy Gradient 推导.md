@@ -101,11 +101,11 @@ $\nabla_\theta \log \pi_\theta(a_t|s_t)\cdot C$
 
 $\mathbb E[C\nabla_\theta \log \pi_\theta(a_t|s_t)] = C\cdot 0 = 0$
 
-它们的 **均值为 0 —— 对真实期望梯度没有贡献****。**
+它们的 **均值为 0 —— 对真实期望梯度没有贡献**。
 
 同时，他们的 **方差非零**，因为在实际采样里，$\nabla_\theta \log \pi(a_t|s_t)$ 不是每次都等于 0，只是长期平均为 0。乘上过去奖励后，每条 sampled trajectory 都会产生随机波动。
 
-所以这些项的特点是：**期望上没用，但采样时会制造噪声****。**
+所以这些项的特点是：**期望上没用，但采样时会制造噪声**。
 
 reward-to-go 的意义就是把这些“均值为零但方差非零”的过去奖励项删掉，使梯度估计更稳定、低方差，需要的轨迹样本更少。
 
@@ -113,7 +113,7 @@ reward-to-go 的意义就是把这些“均值为零但方差非零”的过去�
 
 从 reward-to-go policy gradient 就可以初见：EGLP lemma 是一个非常有用的东西。
 
-利用它，我们得到，对任何 **只依赖于 **$s_t$** **的函数 $b(s_t)$，有
+利用它，我们得到，对任何 **只依赖于 $s_t$** 的函数 $b(s_t)$，有
 
 $\mathbb E_{a_t\sim\pi_\theta}[\nabla_\theta \log \pi_\theta(a_t|s_t)b(s_t)] = 0$
 
@@ -121,7 +121,7 @@ $\mathbb E_{a_t\sim\pi_\theta}[\nabla_\theta \log \pi_\theta(a_t|s_t)b(s_t)] = 0
 
 说 **baseline 只依赖 state** 是准确的，但它是一个**充分条件**，不是最一般条件。
 
-更一般地说：只要 baseline 在当前状态 $s_t$ 给定后 **不依赖当前动作 **$a_t$，它就不会改变 policy gradient 的期望。
+更一般地说：只要 baseline 在当前状态 $s_t$ 给定后 **不依赖当前动作** $a_t$，它就不会改变 policy gradient 的期望。
 
 它和我们刚刚说的  $C$  本质上是同一类东西：都是乘在 $\nabla_\theta \log \pi_\theta(a_t|s_t)$ 前面的、对当前动作来说“像常数”的项。
 
@@ -164,9 +164,6 @@ $\mathbb{E}_{x\sim P_\theta}\left[\nabla_\theta \log P_\theta(x)\right]=0$
 在 policy gradient 中，它的主要作用是证明：
 
 > 加入只依赖状态的 baseline 不会改变策略梯度的期望，因此可以安全地用它来降低方差。
-> 
-> 
-
 ---
 
 ## 为什么 Policy Gradient 里的 “loss” 不衡量性能？
@@ -194,8 +191,6 @@ $J(\theta) = \mathbb{E}_{\tau \sim p_\theta(\tau)}[R(\tau)]$
 所以在 policy gradient 中：
 
 > **loss 的梯度有意义，loss 的数值本身没有性能意义。训练时应该关注 average return，而不是这个 loss 是否下降。**
-> 
-> 
 
 ## Relations
 

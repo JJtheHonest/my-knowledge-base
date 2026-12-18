@@ -28,7 +28,7 @@ $\nabla_\theta J(\theta) = \mathbb{E} \left[ \sum_{t=0}^{T-1} \nabla_\theta \log
 
 一个自然的选择是令 baseline 等于状态价值函数：$b(s_t) = V^\pi(s_t)$
 
-于是 $G_t - V^\pi(s_t)$ 就可以被理解为当前动作带来的相对优势，也就是我们定义的** 优势（advantage）**：
+于是 $G_t - V^\pi(s_t)$ 就可以被理解为当前动作带来的相对优势，也就是我们定义的 **优势（advantage）**：
 
 $A^\pi(s_t,a_t) = Q^\pi(s_t,a_t) - V^\pi(s_t)$
 
@@ -43,8 +43,6 @@ $\nabla_\theta J(\theta) = \mathbb{E} \left[ \sum_{t=0}^{T-1} \nabla_\theta \log
 这个形式非常重要。它说明策略更新的核心不是单纯奖励高就增加概率，而是：
 
 > 如果某个动作比当前状态下的平均水平更好，就提高它的概率；如果它比平均水平更差，就降低它的概率。
-> 
-> 
 
 # TD advantage
 
@@ -75,8 +73,6 @@ $\delta_t = r_t + \gamma V(s_{t+1}) - V(s_t)$
 于是问题变成：
 
 > ### 能不能构造一种 advantage 估计方法，在 Monte Carlo 和 TD 之间做平滑折中？
-> 
-> 
 
 # 多步 TD advantage
 
@@ -115,8 +111,6 @@ $\text{真实奖励累积 } k \text{ 步} + \text{第 } k \text{ 步之后用 } 
 - k 到 episode 结束：不再 bootstrap，变成 Monte Carlo advantage。 
 
 > ### 那么，看似 k-step TD advantage 已经实现在 Monte Carlo 和 TD 之间的平滑折中了，它还有什么缺点吗？
-> 
-> 
 
 对于 k-step TD advantage：它只使用前 k 步的 TD residual，然后在第 k 步突然截断，用价值函数来 bootstrap，所以他的结构是：
 
@@ -211,3 +205,5 @@ $\text{1-step advantage} \leftrightarrow \text{GAE}(\lambda) \leftrightarrow \te
 - used_by [[PPO]]
 - contrasted_in [[GRPO]]
 - discussed_in [[用于 LLM 的 RL 实践技术细分]]
+
+- extended_by [[verl 源码精读：Rollout 数据与 GAE 优势估计]]
